@@ -1,0 +1,13 @@
+payload:
+  # OpenAI and ChatGPT
+  - DOMAIN-SUFFIX,openai.com
+  - DOMAIN-SUFFIX,chatgpt.com
+  - DOMAIN-SUFFIX,chatgptusercontent.com
+  - DOMAIN-SUFFIX,oaistatic.com
+  - DOMAIN-SUFFIX,oaiusercontent.com
+
+  # Sora
+  - DOMAIN-SUFFIX,sora.com
+
+  # OpenAI hosted application assets
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net

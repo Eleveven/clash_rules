@@ -1,1 +1,45 @@
+payload:
+  # Meta
+  - DOMAIN-SUFFIX,meta.com
+  - DOMAIN-SUFFIX,meta.ai
+  - DOMAIN-SUFFIX,meta.org
+  - DOMAIN-SUFFIX,metaquest.com
+  - DOMAIN-SUFFIX,facebook.com
+  - DOMAIN-SUFFIX,facebook.net
+  - DOMAIN-SUFFIX,facebookmail.com
+  - DOMAIN-SUFFIX,fb.com
+  - DOMAIN-SUFFIX,fb.me
+  - DOMAIN-SUFFIX,fb.watch
+  - DOMAIN-SUFFIX,fbcdn.net
+  - DOMAIN-SUFFIX,fbsbx.com
 
+  # Instagram
+  - DOMAIN-SUFFIX,instagram.com
+  - DOMAIN-SUFFIX,cdninstagram.com
+  - DOMAIN-SUFFIX,instagr.am
+  - DOMAIN-SUFFIX,ig.me
+
+  # WhatsApp
+  - DOMAIN-SUFFIX,whatsapp.com
+  - DOMAIN-SUFFIX,whatsapp.net
+  - DOMAIN-SUFFIX,wa.me
+
+  # Messenger
+  - DOMAIN-SUFFIX,messenger.com
+  - DOMAIN-SUFFIX,m.me
+
+  # Threads
+  - DOMAIN-SUFFIX,threads.net
+
+  # Meta Quest / Oculus
+  - DOMAIN-SUFFIX,oculus.com
+  - DOMAIN-SUFFIX,oculuscdn.com
+  - DOMAIN-SUFFIX,oculusstatic.com
+  - DOMAIN-SUFFIX,oculus.tv
+  - DOMAIN-SUFFIX,quest.com
+
+  # Meta business and workplace services
+  - DOMAIN-SUFFIX,workplace.com
+  - DOMAIN-SUFFIX,workplace.org
+  - DOMAIN-SUFFIX,metacareers.com
+  - DOMAIN-SUFFIX,meta.com

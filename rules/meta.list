@@ -47,6 +47,13 @@ DOMAIN-SUFFIX,workplace.com
 DOMAIN-SUFFIX,workplace.org
 DOMAIN-SUFFIX,metacareers.com
 
+# Muse and Meta authentication endpoints from kenzok8/ruleset
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN,hatch-api.meta.ai
+DOMAIN,auth.meta.com
+DOMAIN,meta.graph.meta.com
+
 # Facebook IP ranges from ACL4SSR
 IP-CIDR,31.13.24.0/21,no-resolve
 IP-CIDR,31.13.64.0/18,no-resolve
@@ -63,9 +70,4 @@ IP-CIDR,179.60.192.0/22,no-resolve
 IP-CIDR,185.60.216.0/22,no-resolve
 IP-CIDR,204.15.20.0/22,no-resolve
 
-# Muse and Meta authentication endpoints from kenzok8/ruleset
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN,hatch-api.meta.ai
-DOMAIN,auth.meta.com
-DOMAIN,meta.graph.meta.com
+

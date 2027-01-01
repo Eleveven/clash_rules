@@ -1,0 +1,174 @@
+# 适用于 Clash Meta / Mihomo
+# 来源：https://github.com/Eleveven/clash_rules/blob/main/surge.conf
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+find-process-mode: 'off'
+
+# 在这里填入你的代理节点。
+proxies: []
+
+proxy-groups:
+  - name: '🍃 Proxy'
+    type: select
+    include-all: true
+    empty-fallback: REJECT
+
+  - name: '🍂 Domestic'
+    type: select
+    proxies:
+      - DIRECT
+      - '🍃 Proxy'
+
+  - name: '🚀 AdBlock'
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+      - '🍃 Proxy'
+
+  - name: '🍎 Only'
+    type: select
+    proxies:
+      - DIRECT
+      - '🍃 Proxy'
+
+  - name: '☁️ Others'
+    type: select
+    proxies:
+      - '🍃 Proxy'
+      - '🍂 Domestic'
+
+rule-providers:
+  meta:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/Eleveven/clash_rules/refs/heads/main/rules/meta.list
+    path: ./rule-providers/meta.list
+    interval: 86400
+
+  x-grok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/Eleveven/clash_rules/refs/heads/main/rules/x_grok.list
+    path: ./rule-providers/x-grok.list
+    interval: 86400
+
+  gemini:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/Ruleset/Gemini.list
+    path: ./rule-providers/gemini.list
+    interval: 86400
+
+  openai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/Ruleset/OpenAi.list
+    path: ./rule-providers/openai.list
+    interval: 86400
+
+  proxy-media:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    path: ./rule-providers/proxy-media.list
+    interval: 86400
+
+  proxy-lite:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list
+    path: ./rule-providers/proxy-lite.list
+    interval: 86400
+
+  ad-rule:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/AdRule.list
+    path: ./rule-providers/ad-rule.list
+    interval: 86400
+
+  ad-rule-test:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/AdRuleTest.list
+    path: ./rule-providers/ad-rule-test.list
+    interval: 86400
+
+rules:
+  - 'DOMAIN-SUFFIX,bing.com,DIRECT'
+  - 'DOMAIN-SUFFIX,kitty.fo,🍃 Proxy'
+  - 'DOMAIN-SUFFIX,aliyun.com,DIRECT'
+  - 'RULE-SET,meta,🍃 Proxy'
+  - 'RULE-SET,x-grok,🍃 Proxy'
+  - 'RULE-SET,gemini,🍃 Proxy'
+  - 'RULE-SET,openai,🍃 Proxy'
+  - 'DOMAIN-SUFFIX,keychron.com,🍃 Proxy'
+  - 'DOMAIN,docker.io,🍃 Proxy'
+
+  # Surge SYSTEM 的域名规则
+  - 'DOMAIN,api.smoot.apple.com,DIRECT'
+  - 'DOMAIN,captive.apple.com,DIRECT'
+  - 'DOMAIN,xp.apple.com,DIRECT'
+  - 'DOMAIN,configuration.apple.com,DIRECT'
+  - 'DOMAIN,guzzoni.apple.com,DIRECT'
+  - 'DOMAIN,smp-device-content.apple.com,DIRECT'
+  - 'DOMAIN,aod.itunes.apple.com,DIRECT'
+  - 'DOMAIN,mesu.apple.com,DIRECT'
+  - 'DOMAIN,api.smoot.apple.cn,DIRECT'
+  - 'DOMAIN,gs-loc.apple.com,DIRECT'
+  - 'DOMAIN,mvod.itunes.apple.com,DIRECT'
+  - 'DOMAIN,streamingaudio.itunes.apple.com,DIRECT'
+  - 'DOMAIN-SUFFIX,ess.apple.com,DIRECT'
+  - 'DOMAIN-SUFFIX,push-apple.com.akadns.net,DIRECT'
+  - 'DOMAIN-SUFFIX,push.apple.com,DIRECT'
+  - 'DOMAIN-SUFFIX,lcdn-locator.apple.com,DIRECT'
+  - 'DOMAIN-SUFFIX,lcdn-registration.apple.com,DIRECT'
+  - 'DOMAIN-SUFFIX,ls.apple.com,DIRECT'
+
+  - 'DOMAIN,wiki.lineageos.org,🍃 Proxy'
+  - 'DOMAIN-SUFFIX,openclaw.ai,🍃 Proxy'
+  - 'DOMAIN,apple.com.cn,DIRECT'
+  - 'DOMAIN,apple.com,DIRECT'
+  - 'DOMAIN,api.themoviedb.org,🍃 Proxy'
+  - 'IP-CIDR,192.168.1.5/32,DIRECT'
+  - 'OR,((DOMAIN-KEYWORD,zimuku),(DOMAIN-KEYWORD,zmk),(DOMAIN-KEYWORD,srtku)),🍃 Proxy'
+  - 'DOMAIN-KEYWORD,huggingface,🍃 Proxy'
+  - 'DOMAIN,sourceforge.net,🍃 Proxy'
+  - 'DOMAIN,github.com,🍃 Proxy'
+  - 'DOMAIN-SUFFIX,cloudflare.com,DIRECT'
+  - 'DOMAIN-SUFFIX,opensubtitles.com,🍃 Proxy'
+  - 'DOMAIN-SUFFIX,xunlei.com,DIRECT'
+  # Mihomo 会跳过 ProxyMedia 中按 URL 路径匹配的 Amazon Video 规则。
+  - 'RULE-SET,proxy-media,🍃 Proxy'
+  - 'RULE-SET,proxy-lite,🍃 Proxy'
+  - 'RULE-SET,ad-rule,🚀 AdBlock'
+  - 'RULE-SET,ad-rule-test,🚀 AdBlock'
+
+  # Surge LAN 的域名及网段规则
+  - 'DOMAIN-SUFFIX,local,DIRECT'
+  - 'IP-CIDR,0.0.0.0/8,DIRECT'
+  - 'IP-CIDR,10.0.0.0/8,DIRECT'
+  - 'IP-CIDR,100.64.0.0/10,DIRECT'
+  - 'IP-CIDR,127.0.0.0/8,DIRECT'
+  - 'IP-CIDR,169.254.0.0/16,DIRECT'
+  - 'IP-CIDR,172.16.0.0/12,DIRECT'
+  - 'IP-CIDR,192.0.0.0/24,DIRECT'
+  - 'IP-CIDR,192.0.2.0/24,DIRECT'
+  - 'IP-CIDR,192.168.0.0/16,DIRECT'
+  - 'IP-CIDR,224.0.0.0/4,DIRECT'
+  - 'IP-CIDR6,::1/128,DIRECT'
+  - 'IP-CIDR6,fc00::/7,DIRECT'
+  - 'IP-CIDR6,fe80::/10,DIRECT'
+  - 'GEOIP,CN,DIRECT'
+  - 'MATCH,☁️ Others'
